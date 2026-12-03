@@ -479,9 +479,9 @@ if ($_SESSION['callsigns']['tone_random']) {
 <td>
 <select name="csfilter" size="1">
 <?
-$filters = array(l('nofilter',1), l('filterlongcalls',1), l('filterslashedcalls',1));
+$filters = array(l('nofilter',1), l('filterlongcalls',1), l('filterslashedcalls',1),"US/VE calls");
 
-	for ($i = 0; $i < 3; $i++) {
+	for ($i = 0; $i < 4; $i++) {
 		if ($i == $_SESSION['callsigns']['filter']) {
 			echo "<option value=\"$i\" selected>".$filters[$i]."</option>";
 		}
@@ -551,6 +551,10 @@ do {
 	$k = rand(0, count($calldb)-1);
 
 	switch ($_POST['csfilter']) {
+		case 3:		/* only US/VE calls */
+			if (!preg_match('/^([WNK]|(A[A-L])|(V[A-EXY]))/', $calldb[$k])) {
+				$next = 1;
+			}
 		case 2:		/* remove slashed and long calls */
 			if (strstr($calldb[$k], "/")) {
 				$next = 1;
